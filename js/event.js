@@ -20,7 +20,7 @@
     adminWhatsApp: '919072555257',
 
     // Google Maps / Google Reviews Page URL
-    googleReviewUrl: 'https://maps.google.com/?q=Chelari+Tradings',
+    googleReviewUrl: 'https://share.google/riqcRm9WlyYEDM3dz',
 
     // Maximum allowed screenshot size in bytes (10MB)
     maxFileSizeBytes: 10 * 1024 * 1024,
