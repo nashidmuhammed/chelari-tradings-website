@@ -283,6 +283,17 @@
   // ==========================================================================
   // 4. Form Validation & Submission
   // ==========================================================================
+  function buildWhatsAppMessage({ claimCode, name, phone, googleName }) {
+    return (
+      `Hello Chelari Tradings,\n\nI have submitted my Google review screenshot.\n\n` +
+      `• Reference ID: ${claimCode}\n` +
+      `• Name: ${name}\n` +
+      `• Phone: ${phone}\n` +
+      `• Google Name: ${googleName}\n\n` +
+      `Please confirm verification. Thank you.`
+    );
+  }
+
   function initEventForm() {
     const form = document.getElementById('event-claim-form');
     const submitBtn = document.getElementById('btn-submit-event');
@@ -329,17 +340,29 @@
         submitBtn.innerHTML = `<span>Submitting details...</span>`;
       }
 
-      // Build WhatsApp message & open immediately (in user-gesture context)
-      const waMsg = encodeURIComponent(
-        `Hello Chelari Tradings,\n\nI have submitted my Google review screenshot.\n\n` +
-          `• Reference ID: ${claimCode}\n` +
-          `• Name: ${name}\n` +
-          `• Phone: ${phone}\n` +
-          `• Google Name: ${googleName}\n\n` +
-          `Please confirm verification. Thank you.`
-      );
-      const waUrl = `https://wa.me/${EVENT_CONFIG.adminWhatsApp}?text=${waMsg}`;
-      window.open(waUrl, '_blank', 'noopener');
+      const plainMsg = buildWhatsAppMessage({ claimCode, name, phone, googleName });
+      const waUrl = `https://wa.me/${EVENT_CONFIG.adminWhatsApp}?text=${encodeURIComponent(plainMsg)}`;
+
+      // Use native Web Share API on supported mobile browsers to attach the screenshot file directly
+      let sharedWithFile = false;
+      if (currentFile && navigator.canShare && navigator.canShare({ files: [currentFile] })) {
+        try {
+          await navigator.share({
+            title: 'Chelari Tradings - Review Verification',
+            text: plainMsg,
+            files: [currentFile],
+          });
+          sharedWithFile = true;
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            sharedWithFile = true;
+          }
+        }
+      }
+
+      if (!sharedWithFile) {
+        window.open(waUrl, '_blank', 'noopener');
+      }
 
       try {
         localStorage.setItem(
@@ -398,14 +421,7 @@
     if (phoneEl) phoneEl.textContent = data.phone;
 
     if (waLink) {
-      const waMsg = encodeURIComponent(
-        `Hello Chelari Tradings,\n\nI have submitted my Google review screenshot.\n\n` +
-          `• Reference ID: ${data.claimCode}\n` +
-          `• Name: ${data.name}\n` +
-          `• Phone: ${data.phone}\n` +
-          `• Google Name: ${data.googleName}\n\n` +
-          `Please confirm verification. Thank you.`
-      );
+      const waMsg = encodeURIComponent(buildWhatsAppMessage(data));
       waLink.href = `https://wa.me/${EVENT_CONFIG.adminWhatsApp}?text=${waMsg}`;
     }
 
