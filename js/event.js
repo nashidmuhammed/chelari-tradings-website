@@ -13,11 +13,8 @@
 
   // Configuration
   const EVENT_CONFIG = {
-    // Admin email address where submissions will be sent
-    adminEmail: 'contact@chelaritradings.com',
-
     // Admin WhatsApp number for instant verification
-    adminWhatsApp: '919072555257',
+    adminWhatsApp: '918139800442',
 
     // Google Maps / Google Reviews Page URL
     googleReviewUrl: 'https://share.google/riqcRm9WlyYEDM3dz',
@@ -332,37 +329,17 @@
         submitBtn.innerHTML = `<span>Submitting details...</span>`;
       }
 
-      const formData = new FormData();
-      formData.append('Claim ID', claimCode);
-      formData.append('Full Name', name);
-      formData.append('Phone', phone);
-      formData.append('Email', email);
-      formData.append('Google Reviewer Name', googleName);
-      formData.append('Note', note);
-      formData.append('Time', new Date().toLocaleString());
-      formData.append('_subject', `[Gift Verification ${claimCode}] Review Submission from ${name}`);
-      formData.append('_template', 'table');
-      formData.append('_captcha', 'false');
-
-      if (currentFile) {
-        formData.append('Review Screenshot', currentFile);
-      }
-
-      const formSubmitEndpoint = `https://formsubmit.co/ajax/${EVENT_CONFIG.adminEmail}`;
-
-      try {
-        await fetch(formSubmitEndpoint, {
-          method: 'POST',
-          body: formData,
-          headers: {
-            Accept: 'application/json',
-          },
-        }).catch((err) => {
-          console.warn('Form submission caught:', err);
-        });
-      } catch (err) {
-        console.warn('Network issue:', err);
-      }
+      // Build WhatsApp message & open immediately (in user-gesture context)
+      const waMsg = encodeURIComponent(
+        `Hello Chelari Tradings,\n\nI have submitted my Google review screenshot.\n\n` +
+          `• Reference ID: ${claimCode}\n` +
+          `• Name: ${name}\n` +
+          `• Phone: ${phone}\n` +
+          `• Google Name: ${googleName}\n\n` +
+          `Please confirm verification. Thank you.`
+      );
+      const waUrl = `https://wa.me/${EVENT_CONFIG.adminWhatsApp}?text=${waMsg}`;
+      window.open(waUrl, '_blank', 'noopener');
 
       try {
         localStorage.setItem(
