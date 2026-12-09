@@ -101,7 +101,7 @@
         </div>
         <div class="stepper-step" data-step="3">
           <span class="stepper-num">3</span>
-          <span>Submit Screenshot</span>
+          <span>Submit Details</span>
         </div>
       </nav>
     </div>
@@ -254,50 +254,12 @@
         <div class="step-card-header">
           <div class="step-card-badge">03</div>
           <div class="step-card-info">
-            <h2>Upload Screenshot & Submit Details</h2>
-            <p>Upload the screenshot of your review and provide your contact details for verification.</p>
+            <h2>Submit Your Details</h2>
+            <p>Provide your contact and Google reviewer details for verification.</p>
           </div>
         </div>
 
         <form id="event-claim-form" novalidate>
-          <!-- Upload Zone -->
-          <div class="upload-zone-wrapper">
-            <div class="upload-dropzone" id="upload-dropzone">
-              <input 
-                type="file" 
-                id="screenshot-file" 
-                name="screenshot" 
-                accept="image/png, image/jpeg, image/jpg, image/webp" 
-                aria-label="Upload Review Screenshot"
-              >
-              
-              <div id="upload-prompt-content">
-                <div class="upload-prompt-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                </div>
-                <div class="upload-prompt-title">Drag and drop your review screenshot here</div>
-                <div class="upload-prompt-sub">Supports PNG, JPG, or WebP (max 10MB)</div>
-                <span class="upload-browse-btn">Browse File</span>
-              </div>
-            </div>
-
-            <!-- Preview Card (shown once image is chosen) -->
-            <div class="upload-preview-card" id="upload-preview-card">
-              <img src="" alt="Screenshot preview" class="preview-thumb-img" id="preview-thumb-img">
-              <div class="preview-file-details">
-                <div class="preview-file-name" id="preview-file-name">screenshot.png</div>
-                <div class="preview-file-size" id="preview-file-size">1.2 MB</div>
-              </div>
-              <button type="button" class="preview-remove-btn" id="preview-remove-btn">
-                Remove
-              </button>
-            </div>
-          </div>
-
           <!-- Customer Form Fields -->
           <div class="event-form-grid">
             <div>
@@ -373,7 +335,7 @@
           <!-- Submit Buttons -->
           <div class="form-submit-bar">
             <button type="submit" class="btn-submit-event" id="btn-submit-event">
-              <span>Submit Details & Screenshot</span>
+              <span>Submit Details</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>

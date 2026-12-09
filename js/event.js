@@ -13,6 +13,9 @@
 
   // Configuration
   const EVENT_CONFIG = {
+    // Web3Forms access key for default email submissions
+    web3formsAccessKey: '27da65f8-ce17-412a-97bd-5282acaa3301',
+
     // Admin WhatsApp number for instant verification
     adminWhatsApp: '918139800442',
 
@@ -327,12 +330,6 @@
         return;
       }
 
-      if (!currentFile && !currentBase64) {
-        alert('Please attach your review screenshot.');
-        document.getElementById('upload-dropzone')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-
       const claimCode = generateClaimCode();
 
       if (submitBtn) {
@@ -340,28 +337,31 @@
         submitBtn.innerHTML = `<span>Submitting details...</span>`;
       }
 
-      const plainMsg = buildWhatsAppMessage({ claimCode, name, phone, googleName });
-      const waUrl = `https://wa.me/${EVENT_CONFIG.adminWhatsApp}?text=${encodeURIComponent(plainMsg)}`;
+      // Default submission: send details via Web3Forms email
+      const formData = new FormData();
+      formData.append('access_key', EVENT_CONFIG.web3formsAccessKey);
+      formData.append('subject', `[Gift Verification ${claimCode}] Review Submission from ${name}`);
+      formData.append('Claim ID', claimCode);
+      formData.append('Full Name', name);
+      formData.append('Phone', phone);
+      formData.append('Email', email);
+      formData.append('Google Reviewer Name', googleName);
+      formData.append('Note', note);
+      formData.append('Time', new Date().toLocaleString());
 
-      // Use native Web Share API on supported mobile browsers to attach the screenshot file directly
-      let sharedWithFile = false;
-      if (currentFile && navigator.canShare && navigator.canShare({ files: [currentFile] })) {
-        try {
-          await navigator.share({
-            title: 'Chelari Tradings - Review Verification',
-            text: plainMsg,
-            files: [currentFile],
-          });
-          sharedWithFile = true;
-        } catch (err) {
-          if (err.name === 'AbortError') {
-            sharedWithFile = true;
-          }
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            Accept: 'application/json',
+          },
+        });
+        if (!res.ok) {
+          console.warn('Web3Forms submission returned non-OK status:', res.status);
         }
-      }
-
-      if (!sharedWithFile) {
-        window.open(waUrl, '_blank', 'noopener');
+      } catch (err) {
+        console.warn('Email submission failed:', err);
       }
 
       try {
@@ -380,7 +380,7 @@
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `
-          <span>Submit Details & Screenshot</span>
+          <span>Submit Details</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
