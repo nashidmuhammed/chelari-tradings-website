@@ -199,69 +199,59 @@ function init3DTiltEngine() {
    3. 3D Material / Finish Studio Switcher
    ========================================================================== */
 const studioData = {
+  handles: {
+    title: 'Diamond-Knurled Brass Hardware',
+    spec: 'Solid Forged Brass Door Lever with PVD Champagne Gold Finish',
+    img: 'assets/images/optimized/DSC03835.jpg',
+    category: 'DOOR HARDWARE',
+    badge: 'Solid Forged Brass',
+    hotspots: [
+      { x: '50%', y: '78%', title: 'Diamond Knurled Grip', text: 'Tactile CNC diamond-knurled solid brass grip in champagne gold' },
+      { x: '62%', y: '86%', title: 'Heavy Return Spring', text: 'Rated for 500,000+ operating cycles with concealed rose' }
+    ]
+  },
+  locks: {
+    title: 'Europa P3-A Smart & Multi-Bolt Rim Locks',
+    spec: '3D Face Recognition, Palm Vein, Fingerprint & Godrej/Yale Deadbolts',
+    img: 'assets/images/optimized/DSC03811.jpg',
+    category: 'SMART & RIM LOCKS',
+    badge: 'Europa / Godrej / Yale',
+    hotspots: [
+      { x: '60%', y: '48%', title: '6-in-1 Biometric Access', text: 'Face recognition, palm vein, fingerprint, PIN, RFID & mobile app' },
+      { x: '34%', y: '48%', title: 'Anti-Theft Mortise', text: 'Reinforced multi-bolt body with emergency mechanical override key' }
+    ]
+  },
+  panels: {
+    title: '3D Decorative Wall Panels & Louvres',
+    spec: 'CNC Carved Bronze Chevron, Ivory Brass Inlay & Natural Slate Rock Veneers',
+    img: 'assets/images/optimized/DSC03938.jpg',
+    category: 'WALL PANELS & LOUVRES',
+    badge: 'Inlay & 3D Relief',
+    hotspots: [
+      { x: '30%', y: '58%', title: 'Brushed Bronze Relief', text: 'Deep CNC-carved diagonal chevron board with metallic sheen' },
+      { x: '64%', y: '56%', title: 'Brass-Inlay Ivory', text: 'Moisture-resistant ivory panel inlaid with brushed brass strips' }
+    ]
+  },
   glass: {
-    title: 'Architectural Fluted Glass',
-    spec: '10mm Toughened Ribbed / Reeded Profile with Minimal Brass Frame',
+    title: 'Fluted Glass & IS:710 Marine Plywood',
+    spec: '10mm Toughened Reeded Glass & 100% Gurjan BWP Calibrated Plywood',
     img: 'assets/images/features/glass-architecture.jpg',
-    category: 'GLASS DIVISION',
-    badge: 'AIS / Saint-Gobain Certified',
+    category: 'GLASS & PLYWOOD',
+    badge: 'Saint-Gobain / AIS / ISI',
     hotspots: [
-      { x: '50%', y: '45%', title: 'Reeded Flutes', text: 'Optically diffused privacy with 85% light transmission' },
-      { x: '38%', y: '65%', title: 'Champagne Brass Frame', text: 'SUS304 PVD Coated Slim Aluminum profile' }
-    ]
-  },
-  plywood: {
-    title: 'IS:710 Marine Calibrated Plywood',
-    spec: '100% Gurjan Hardwood Core with Boiling Water Proof (BWP) Phenolic Resin',
-    img: 'assets/images/optimized/DSC03931.jpg',
-    category: 'PLYWOOD & VENEERS',
-    badge: 'IS:710 Marine Grade',
-    hotspots: [
-      { x: '35%', y: '40%', title: '3D Metallic Louvre', text: 'Precision CNC fluted finish for luxury wall paneling' },
-      { x: '65%', y: '60%', title: 'Gurjan Core', text: 'Borer & Termite proof lifetime structural warranty' }
-    ]
-  },
-  hardware: {
-    title: 'Sculptural Knurled Brass Hardware',
-    spec: 'Solid Forged Brass Architectural Lever with Precision Diamond Knurl',
-    img: 'assets/images/features/hero-handle-3d.jpg',
-    category: 'LUXURY HARDWARE',
-    badge: 'German Architectural Spec',
-    hotspots: [
-      { x: '50%', y: '42%', title: 'Diamond Knurled Grip', text: 'Tactile architectural grip with matte gold PVD coat' },
-      { x: '22%', y: '60%', title: 'Solid Brass Base', text: 'Engineered for 500,000+ cycle durability' }
+      { x: '50%', y: '45%', title: 'Reeded Safety Glass', text: 'Optically diffused privacy with 85% light transmission' },
+      { x: '38%', y: '65%', title: 'Slimline PVD Track', text: 'SUS304 PVD coated champagne brass & matte black frame' }
     ]
   },
   kitchen: {
-    title: 'Precision German Modular Kitchen',
-    spec: 'Curved Fluted Oak Island with Honed Sintered Stone Waterfall Countertop',
-    img: 'assets/images/features/modular-kitchen.jpg',
-    category: 'MODULAR KITCHENS',
-    badge: 'Soft-Close Blum/Hettich Tech',
-    hotspots: [
-      { x: '45%', y: '68%', title: 'Fluted Oak Tambour', text: 'Thermo-treated moisture-resistant solid fluted timber' },
-      { x: '75%', y: '30%', title: 'Integrated LED Profile', text: '3000K warm ambient recessed cabinet illumination' }
-    ]
-  },
-  appliances: {
-    title: 'Built-in Induction Hob & Chimney Suite',
-    spec: 'Black Schott Ceran Glass Touch Hob + 1400m³/hr Silent Filterless Extractor',
+    title: 'Kitchen Hardware & Built-in Appliances',
+    spec: 'Blum / Hettich 65kg Tandem Systems + Schott Ceran Hobs & Chimneys',
     img: 'assets/images/features/appliances-luxury.jpg',
-    category: 'HOME APPLIANCES',
-    badge: 'Energy Efficiency Grade A++',
+    category: 'KITCHEN & APPLIANCES',
+    badge: 'Blum • Faber • Bosch',
     hotspots: [
-      { x: '32%', y: '75%', title: 'Schott Ceran Glass', text: 'Scratch-resistant thermal shock tested glass surface' },
-      { x: '35%', y: '20%', title: 'Baffleless Extraction', text: 'Whisper-quiet brushless DC motor with motion sensor' }
-    ]
-  },
-  stone: {
-    title: '3D Natural Slate Rock Veneer',
-    spec: 'Ultra-thin flexible natural stone veneer for architectural feature walls',
-    img: 'assets/images/optimized/DSC03951.jpg',
-    category: 'SURFACE FINISHES',
-    badge: '100% Genuine Slate',
-    hotspots: [
-      { x: '45%', y: '50%', title: 'Tactile Relief', text: 'Authentic quartzite fissures and mineral depth' }
+      { x: '32%', y: '75%', title: 'Schott Ceran Glass Hob', text: 'Scratch-resistant thermal shock tested induction cooktop' },
+      { x: '35%', y: '20%', title: 'Silent Extractor Hood', text: 'Whisper-quiet brushless DC motor rated at 1400m³/hr' }
     ]
   }
 };
@@ -432,10 +422,10 @@ function initQuickSpecsModal() {
 
       const specs = [
         { key: 'Category', val: cat },
-        { key: 'Material Grade', val: card.getAttribute('data-grade') || 'Architectural Grade' },
-        { key: 'Finish', val: card.getAttribute('data-finish') || 'Hand-buffed PVD / Natural' },
-        { key: 'Warranty', val: '10 Years Assurance' },
-        { key: 'Origin', val: 'Chelari Tradings Showroom, Kerala' }
+        { key: 'Product Spec', val: card.getAttribute('data-grade') || 'Certified Showroom Grade' },
+        { key: 'Finish', val: card.getAttribute('data-finish') || 'Original Branded Finish' },
+        { key: 'Warranty', val: 'Manufacturer Warranty' },
+        { key: 'Availability', val: 'Chelari Tradings Showroom, Kerala' }
       ];
 
       openModal({ title, cat, desc, img, specs });
@@ -458,7 +448,7 @@ function initQuickSpecsModal() {
 }
 
 /* ==========================================================================
-   6. Interactive Digital Marketing Project Estimator (WhatsApp Lead Gen)
+   6. Product Stock & Pricing Inquiry Builder (WhatsApp Lead Gen)
    ========================================================================== */
 function initProjectEstimator() {
   const typeChoices = document.querySelectorAll('.estimator-btn-choice');
@@ -466,21 +456,21 @@ function initProjectEstimator() {
   const summaryText = document.querySelector('.estimator-summary-text');
   const whatsappBtn = document.querySelector('.btn-whatsapp-inquire');
 
-  let selectedType = 'Modern Villa';
-  let selectedCats = ['Architectural Glass', 'Modular Kitchen'];
+  let selectedType = 'Door Handles & Locks';
+  let selectedCats = ['Designer Door Handles & Pulls', 'Europa Smart & Godrej/Yale Rim Locks'];
 
   function updateLeadLink() {
-    const catsStr = selectedCats.length > 0 ? selectedCats.join(', ') : 'General Materials';
+    const catsStr = selectedCats.length > 0 ? selectedCats.join(', ') : 'General Showroom Products';
     if (summaryText) {
-      summaryText.textContent = `${selectedType} • ${selectedCats.length} Categories Selected`;
+      summaryText.textContent = `${selectedType} • ${selectedCats.length} Items Selected`;
     }
 
     if (whatsappBtn) {
-      const text = `Hello Chelari Tradings! I visited your website and would like to get a quote/consultation for my upcoming project.\n\n` +
-        `• Project Type: ${selectedType}\n` +
-        `• Required Categories: ${catsStr}\n` +
-        `• Showroom Location: Malappuram / Calicut Bypass, Kerala\n\n` +
-        `Please share your digital catalog and let me know when we can connect!`;
+      const text = `Hello Chelari Tradings! I would like to check product availability and pricing.\n\n` +
+        `• Primary Focus: ${selectedType}\n` +
+        `• Selected Products: ${catsStr}\n` +
+        `• Showroom Location: Chelari, Calicut Bypass, Kerala\n\n` +
+        `Please share product pricing, sizes, and stock details!`;
 
       // Chelari Tradings official inquiry link
       whatsappBtn.href = `https://wa.me/919072555257?text=${encodeURIComponent(text)}`;
@@ -674,14 +664,13 @@ function initScrollReveal() {
     '.disciplines-intro',
     '.disciplines-list',
     '.showcase-header',
-    '.products-grid',
+    '.product-3d-card',
     '.material-studio-header',
     '.material-studio-grid',
     '.specs-intro',
     '.specs-grid',
     '.brands-header',
     '.brands-grid',
-    '.trade-banner-card',
     '.showroom-card',
     '.estimator-card',
     '.reviews-header',
@@ -697,10 +686,13 @@ function initScrollReveal() {
     return;
   }
 
+  let productIndex = 0;
   targets.forEach(el => {
     el.classList.add('reveal-on-scroll');
-    if (
-      el.classList.contains('products-grid') || 
+    if (el.classList.contains('product-3d-card')) {
+      el.style.transitionDelay = `${(productIndex % 3) * 0.06}s`;
+      productIndex += 1;
+    } else if (
       el.classList.contains('disciplines-list') || 
       el.classList.contains('review-cards-grid') || 
       el.classList.contains('brands-grid') ||
@@ -720,8 +712,8 @@ function initScrollReveal() {
     });
   }, {
     root: null,
-    threshold: 0.08,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.04,
+    rootMargin: '0px 0px -30px 0px'
   });
 
   targets.forEach(el => observer.observe(el));

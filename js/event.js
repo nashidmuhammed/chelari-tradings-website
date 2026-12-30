@@ -33,7 +33,7 @@
     template2:
       "Visited Chelari Tradings and received a gift. Excellent collection of IS:710 marine plywood, fluted glass partitions, and smart biometric locks. Transparent guidance and prompt service.",
     template3:
-      "Good experience at Chelari Tradings showroom. Sourced modular kitchen accessories, chimneys, and door hardware for our project. Organized display and helpful staff.",
+      "Good experience at Chelari Tradings showroom. Bought modular kitchen accessories, chimneys, and door hardware for our home. Great product display and helpful staff.",
   };
 
   // State
